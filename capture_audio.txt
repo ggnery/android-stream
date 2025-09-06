@@ -1,0 +1,17 @@
+scrcpy --v4l2-sink=/dev/video2 --no-video-playback
+
+pactl load-module module-null-sink sink_name=scrcpy_audio 
+pactl list sink-inputs
+
+# FIND SCRCPY <STREAM ID>
+#Look for something like this
+# "
+# Sink Input #1135
+#    Driver: protocol-native.c
+#    ...
+#    Properties:
+#        application.name = "scrcpy"
+#        ...
+# "
+
+pactl move-sink-input <STREAM_ID> scrcpy_audio
