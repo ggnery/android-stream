@@ -1,5 +1,4 @@
 import sounddevice as sd
-import numpy as np
 import time
 
 INPUT_DEVICE = 'scrcpy'
@@ -55,5 +54,5 @@ def stream_audio():
         print("Available devices:")
         print(sd.query_devices())
         
-if __name__ == f"__main__":
+if __name__ == "__main__":
     stream_audio()
